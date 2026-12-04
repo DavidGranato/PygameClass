@@ -33,36 +33,71 @@ font = pygame.font.SysFont("Arial", 30)
 
 button_color = (20,20,20)
 font_color = (200,200,200)
-global treats
+
 treats = 0
 
 levels = [0,0,0,0]
 multiply = 1
 
 
+lvl_1_cost = [10,20,30,40]
+lvl_2_cost = [1000,2000,4000,8000]
+lvl_3_cost = [16000,32000,64000,128000]
+lvl_4_cost = [256000,500000,1000000,10000000]
 
 def dog_click(treats):
     print("Click")
     treats = treats + multiply
     return treats
-def food_upgrade(treats):
+def food_upgrade(treats, multiply):
     print("food")
-    if levels[0] == 0:
-        if treats >= 100:
-            treats -= 100
+    
+    if treats >= lvl_1_cost[levels[0]]:
+        treats = treats - lvl_1_cost[levels[0]]
+        
+        if levels[0]+1 < len(lvl_1_cost):
             levels[0] += 1
+        
 
-def water_upgrade(treats):
+        multiply = int(multiply + 5)
+        
+
+    return treats, multiply
+def water_upgrade(treats, multiply):
     print("water")
+    if treats >= lvl_2_cost[levels[1]]:
+        treats = treats - lvl_2_cost[levels[1]]
+            
+        if levels[1]+1 < len(lvl_2_cost):
+            levels[1] += 1
+        multiply = int(multiply + 35)
+            
+    
+    return treats, multiply
 
-
-def strength_upgrade(treats):
+def strength_upgrade(treats, multiply):
     print("strength")
+    if treats >= lvl_3_cost[levels[2]]:
+        treats = treats - lvl_3_cost[levels[2]]
+            
+        if levels[2]+1 < len(lvl_3_cost):
+            levels[2] += 1
+        multiply = int(multiply + 100)
+            
+    
+    return treats, multiply
 
-
-def bones_upgrade(treats):
+def bones_upgrade(treats, multiply):
     print("bones")
-
+    if treats >= lvl_4_cost[levels[3]]:
+        treats = treats - lvl_4_cost[levels[3]]
+            
+        if levels[3]+1 < len(lvl_4_cost):
+            levels[3] += 1
+        multiply = int(multiply + 500)
+            
+    
+    return treats, multiply
 
 
 
@@ -87,16 +122,16 @@ while running:
 
         if event.type == pygame.MOUSEBUTTONDOWN:
             if food_rect.collidepoint(event.pos):
-                food_upgrade(treats)
+                treats, multiply = food_upgrade(treats, multiply)
         if event.type == pygame.MOUSEBUTTONDOWN:
             if water_rect.collidepoint(event.pos):
-                water_upgrade(treats)
+                treats, multiply = water_upgrade(treats, multiply)
         if event.type == pygame.MOUSEBUTTONDOWN:
             if strength_rect.collidepoint(event.pos):
-                strength_upgrade(treats)
+                treats, multiply = strength_upgrade(treats, multiply)
         if event.type == pygame.MOUSEBUTTONDOWN:
             if bones_rect.collidepoint(event.pos):
-                bones_upgrade(treats)
+                treats, multiply = bones_upgrade(treats, multiply)
 
 
     # --- Draw everything to the screen ---
@@ -109,22 +144,25 @@ while running:
     text = font.render(f"Treat!: {treats}", True, font_color)
     screen.blit(text, (300, 10))
 
-    
-    pygame.draw.rect(screen, button_color, food_rect, border_radius=10)
-    text = font.render(f"Food Upgrade: Level {levels[0]}", True, font_color)
-    screen.blit(text, (food_rect.x + 5, food_rect.y+5))
+    if treats >= lvl_1_cost[levels[0]] and levels[0]+1 != len(lvl_1_cost):
+        pygame.draw.rect(screen, button_color, food_rect, border_radius=10)
+        text = font.render(f"Food Upgrade: Level {levels[0]}", True, font_color)
+        screen.blit(text, (food_rect.x + 5, food_rect.y+5))
 
-    pygame.draw.rect(screen, button_color, water_rect, border_radius=10)
-    text = font.render(f"Food Upgrade: Level {levels[1]}", True, font_color)
-    screen.blit(text, (water_rect.x + 5, water_rect.y+5))
-    
-    pygame.draw.rect(screen, button_color, strength_rect, border_radius=10)
-    text = font.render(f"Food Upgrade: Level {levels[2]}", True, font_color)
-    screen.blit(text, (strength_rect.x + 5, strength_rect.y+5))
-    
-    pygame.draw.rect(screen, button_color, bones_rect, border_radius=10)
-    text = font.render(f"Food Upgrade: Level {levels[3]}", True, font_color)
-    screen.blit(text, (bones_rect.x + 5, bones_rect.y+5))
+    if treats >= lvl_2_cost[levels[1]] and levels[1]+1 != len(lvl_2_cost):
+        pygame.draw.rect(screen, button_color, water_rect, border_radius=10)
+        text = font.render(f"Water Upgrade: Level {levels[1]}", True, font_color)
+        screen.blit(text, (water_rect.x + 5, water_rect.y+5))
+
+    if treats >= lvl_3_cost[levels[2]] and levels[2]+1 != len(lvl_3_cost):
+        pygame.draw.rect(screen, button_color, strength_rect, border_radius=10)
+        text = font.render(f"Strength Upgrade: Level {levels[2]}", True, font_color)
+        screen.blit(text, (strength_rect.x + 5, strength_rect.y+5))
+
+    if treats >= lvl_4_cost[levels[3]] and levels[3]+1 != len(lvl_4_cost):
+        pygame.draw.rect(screen, button_color, bones_rect, border_radius=10)
+        text = font.render(f"Bones Upgrade: Level {levels[3]}", True, font_color)
+        screen.blit(text, (bones_rect.x + 5, bones_rect.y+5))
 
     pygame.display.flip()
 
